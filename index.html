@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>MRV Plásticos - prévia da loja</title>
+<meta name="claude:search" content="Prévia navegável de uma loja virtual de produtos plásticos industriais, com caixas, pallets, gaveteiros bin, lixeiras e contêineres. O visitante navega por categorias, busca produtos e abre a ficha técnica de cada item; os preços aparecem como em definição. Visual azul de marca com fotos de produto em fundo branco, no estilo de um e-commerce brasileiro.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: direto, de fábrica, confiável; uma loja que trabalha
+   IDEA: caixas plásticas empilhadas num depósito; produtos como volumes na prateleira
+   PICTURE: pilha de produtos reais em placas brancas sobre o campo azul da marca
+   COLOUR and TYPE: azul MRV #008BB4 dominante, branco, amarelo #FFCB44 de destaque; Archivo expandida
+   LAYOUT: cabeçalho de loja, faixa azul, vantagens, vitrines, rodapé institucional */
+:root{color-scheme:light dark;--bg:light-dark(#f3f6f8,#0c1a21);--card:light-dark(#fff,#13252e);--ink:light-dark(#0f2530,#e6f0f4);--mute:light-dark(#4f6672,#9db3bd);--line:light-dark(#dbe4e9,#22404c);--blue:#008bb4;--deep:light-dark(#006e8f,#06364a);--yel:#ffcb44;--red:#d40025;--grn:#008e4c}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}button,input{font:inherit}
+h1,h2,h3{font-stretch:118%;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,50px);font-weight:800}h2{font-size:clamp(24px,3vw,32px);font-weight:800}h3{font-size:18px;font-weight:700}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+.band{padding:clamp(28px,4vw,56px) 0}
+.ribbon{background:var(--yel);color:#3a2a00;font-size:14px;text-align:center;padding:7px 12px;font-weight:600}
+header{background:#fff;color:#0f2530;border-bottom:1px solid #dbe4e9;position:sticky;top:0;z-index:5}
+.hd{display:flex;align-items:center;gap:20px;padding-block:12px;flex-wrap:wrap}
+.logo img{height:46px;display:block}
+.search{flex:1 1 280px;display:flex;border:2px solid #cfdde4;border-radius:10px;overflow:hidden;background:#fff}
+.search input{flex:1;border:0;padding:11px 14px;font-size:16px;outline:0;color:#0f2530;background:#fff}
+.search:focus-within{border-color:var(--blue)}
+.search button{border:0;background:var(--blue);color:#fff;padding:0 18px;cursor:pointer}
+.hact{display:flex;gap:14px;align-items:center;font-size:14px;color:#4f6672}
+.acc{display:flex;align-items:center;gap:8px;text-decoration:none;min-height:44px;padding:0 6px;border-radius:10px;color:#4f6672}.acc:hover b{color:#006e8f;text-decoration:underline}
+.acc svg{flex:none;width:44px;height:44px;padding:11px;border-radius:10px;background:#eef4f7}
+.auth{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:20px;align-items:start}
+.auth form{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;display:grid;gap:14px}
+.auth p{margin:0;color:var(--mute);font-size:15px}
+.auth label{display:grid;gap:6px;font-size:14px;font-weight:600}
+.auth input{min-height:46px;border:1px solid var(--line);border-radius:10px;padding:0 12px;font-size:16px;background:var(--bg);color:var(--ink)}
+.auth input:focus{outline:2px solid var(--blue);border-color:var(--blue)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.seg{display:flex;gap:8px}.seg label{flex:1;display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-weight:600;cursor:pointer}
+.seg input{min-height:0;width:18px;height:18px;accent-color:var(--blue)}
+.link{background:none;border:0;color:var(--blue);font-weight:600;cursor:pointer;padding:0;justify-self:start;min-height:32px}
+.note{display:none;background:light-dark(#fff6d9,#3a2f0a);border:1px solid #f0d27a;color:var(--ink);border-radius:10px;padding:12px 14px;font-size:15px}.note.on{display:block}
+.cart{position:relative;display:grid;place-items:center;width:44px;height:44px;border-radius:10px;background:#eef4f7}
+.cart b{position:absolute;top:-4px;right:-4px;background:var(--red);color:#fff;border-radius:99px;font-size:12px;min-width:20px;height:20px;display:grid;place-items:center}
+nav.cats{background:var(--blue)}
+nav.cats .wrap{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+nav.cats a{flex:none;color:#fff;text-decoration:none;padding:12px 14px;font-size:15px;font-weight:600;white-space:nowrap;border-bottom:3px solid transparent}
+nav.cats a:hover,nav.cats a.on{border-bottom-color:var(--yel)}
+.hero{background:var(--blue);color:#fff;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:32px;align-items:center;padding-block:clamp(32px,5vw,64px)}
+.hero p{font-size:18px;max-width:34em;color:#e3f5fb;margin:16px 0 26px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 22px;border-radius:10px;font-weight:700;text-decoration:none;border:0;cursor:pointer}
+.btn.y{background:var(--yel);color:#2b2000}.btn.w{background:#fff;color:#006e8f}.btn.g{background:#1faa53;color:#fff}.btn.o{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.btn:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.row{display:flex;gap:12px;flex-wrap:wrap}
+.stack{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-template-rows:repeat(2,auto);gap:14px}
+.stack figure{margin:0;background:#fff;border-radius:14px;box-shadow:0 18px 30px -18px #00243a,0 2px 0 #ffffff55 inset;aspect-ratio:1;display:grid;place-items:center;animation:up .7s both}
+.stack img{width:88%;height:88%;object-fit:contain}
+.stack figure:nth-child(1){grid-column:1/4}.stack figure:nth-child(2){grid-column:4/7;animation-delay:.08s}
+.stack figure:nth-child(3){grid-column:2/4;animation-delay:.16s}.stack figure:nth-child(4){grid-column:4/6;animation-delay:.24s}
+@keyframes up{from{opacity:0;transform:translateY(24px)}}
+@media(prefers-reduced-motion:reduce){.stack figure{animation:none}}
+.perks{background:var(--card);border-bottom:1px solid var(--line)}
+.perks .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;padding-block:20px}
+.perk{display:flex;gap:12px;align-items:center}.perk svg{flex:none;color:var(--blue)}
+.perk b{display:block;font-size:15px}.perk span{font-size:14px;color:var(--mute)}
+.who{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:22px}
+.who a{display:block;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;transition:transform .15s}
+.who a:hover{transform:translateY(-3px)}
+.who .dot{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;color:#fff;margin-bottom:12px}
+.who p{margin:6px 0 0;color:var(--mute);font-size:15px}
+.hd2{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap}
+.hd2 a{color:var(--blue);font-weight:700;text-decoration:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px;margin-top:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;text-decoration:none;transition:box-shadow .15s}
+.card:hover{box-shadow:0 10px 26px -14px #003a50}
+img[data-i]:not([src]){visibility:hidden}
+.card .ph{background:#fff;aspect-ratio:1;display:grid;place-items:center}.card .ph img{width:100%;height:100%;object-fit:contain}
+.card .bd{padding:12px 14px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card .nm{font-size:15px;font-weight:600;line-height:1.3}
+.tag{align-self:flex-start;font-size:13px;background:light-dark(#e3f3f8,#0f3443);color:light-dark(#006e8f,#7fd3ec);border-radius:6px;padding:2px 8px;font-weight:600}
+.price{margin-top:auto;font-size:14px;color:var(--mute)}.price b{display:block;color:var(--ink);font-size:16px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px;margin-top:20px}
+.tile{display:flex;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;text-decoration:none}
+.tile img{width:76px;height:76px;object-fit:contain;background:#fff;border-radius:10px;flex:none}
+.tile b{display:block}.tile span{font-size:14px;color:var(--mute)}
+.about{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px;align-items:start}
+.about p{color:var(--mute);margin:12px 0 0}
+.vals{display:grid;gap:10px}.vals div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.vals b{display:block;color:var(--blue)}
+.crumbs{font-size:14px;color:var(--mute);margin-bottom:14px}.crumbs a{text-decoration:none;color:var(--blue)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.chips button{min-height:40px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:0 14px;cursor:pointer;font-size:14px}
+.chips button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.pd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:start}
+.pd .ph{background:#fff;border-radius:16px;border:1px solid var(--line);aspect-ratio:1;display:grid;place-items:center}.pd .ph img{width:92%;height:92%;object-fit:contain}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-top:18px}
+.tiers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+.tiers div{border:1px dashed var(--line);border-radius:10px;padding:10px;text-align:center;font-size:14px;color:var(--mute)}
+.tiers b{display:block;color:var(--ink)}
+dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 16px;margin:10px 0 0;font-size:15px}dt{color:var(--mute)}dd{margin:0;font-weight:600}
+.desc{max-width:70ch}.desc h3{margin:22px 0 6px}.desc ul{padding-left:20px;margin:0}.desc p{margin:10px 0}
+.empty{padding:40px;text-align:center;color:var(--mute)}
+footer{background:#0b2530;color:#cfe2ea;margin-top:40px}
+footer .wrap{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:28px;padding-block:40px;font-size:15px}
+footer h3{color:#fff;margin-bottom:10px}footer p{margin:4px 0}footer a{color:#cfe2ea}
+.legal{border-top:1px solid #1d4250;font-size:13px;text-align:center;padding:14px;color:#8fb0bd}
+.wa{position:fixed;right:18px;bottom:18px;width:56px;height:56px;border-radius:50%;background:#1faa53;display:grid;place-items:center;box-shadow:0 8px 20px -6px #0007;z-index:6}
+@media(max-width:900px){.auth{grid-template-columns:minmax(0,1fr)}.hero .wrap,.about,.pd{grid-template-columns:minmax(0,1fr)}.perks .wrap,.who{grid-template-columns:repeat(2,minmax(0,1fr))}footer .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){header{position:static}.hd{gap:10px}.hact{margin-left:auto}.search{order:3;flex-basis:100%}.hact span{display:none}.logo img{height:38px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.card .nm{font-size:14px}.perks .wrap,.who{grid-template-columns:minmax(0,1fr)}.tiers{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<div class="ribbon">Prévia da loja para aprovação dos sócios · preços em definição</div>
+<header>
+  <div class="wrap hd">
+    <a class="logo" href="#inicio" aria-label="MRV Plásticos, página inicial"><img src="logo.png" alt="MRV Plásticos"></a>
+    <form class="search" id="sf" role="search"><input id="q" type="search" placeholder="Buscar caixas, pallets, lixeiras..." aria-label="Buscar produtos"><button aria-label="Buscar"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button></form>
+    <div class="hact"><a class="acc" href="#entrar" aria-label="Entrar ou cadastrar"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#006e8f" stroke-width="2.2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4.5-6 8-6s7 2 8 6"/></svg><span>Olá, visitante<br><b>Entrar ou cadastrar</b></span></a><a class="cart" href="#inicio" aria-label="Carrinho"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#006e8f" stroke-width="2.2"><path d="M3 4h2l2.4 11h10.8L21 8H7"/><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/></svg><b>0</b></a></div>
+  </div>
+  <nav class="cats" aria-label="Categorias"><div class="wrap" id="nav"></div></nav>
+</header>
+<main id="app"><p class="empty">Carregando produtos...</p></main>
+<footer>
+  <div class="wrap">
+    <div><h3>MRV Plásticos</h3><p>Soluções em plástico para indústria, comércio e condomínios desde 2010.</p><p style="margin-top:12px">Rua Cabo Diogo Oliver, 1369, Vila Mogi Lar<br>Mogi das Cruzes/SP, 08773-000</p></div>
+    <div><h3>Atendimento</h3><p>WhatsApp (11) 94793-0119</p><p>Telefone (11) 4312-4265</p><p>orcamento@mrvplasticos.com.br</p><p>Segunda a sexta, das 8h às 17h</p></div>
+    <div><h3>Institucional</h3><p><a href="#sobre">Sobre nós</a></p><p><a href="#sobre">Como comprar e atacado</a></p><p><a href="#sobre">Entrega e frete</a></p><p><a href="#sobre">Trocas e devoluções</a></p></div>
+  </div>
+  <div class="legal">MRV Plásticos e Comércio de Produtos em Geral LTDA - ME · CNPJ 17.428.167/0001-50</div>
+</footer>
+<a class="wa" id="wa" href="https://wa.me/5511947930119" aria-label="Falar no WhatsApp"><svg width="28" height="28" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.1 1 2.1 1.3 2.4 1.5.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.3Z"/></svg></a>
+<script>
+{
+const WA='5511947930119';
+const CATS=[
+ ['caixas','Caixas Plásticas'],['bins','Gaveteiros Bin e Estantes'],['pallets','Estrados e Pallets'],['lixeiras','Lixeiras'],
+ ['inox','Lixeiras Inox'],['conteineres','Carros e Contêineres'],['cestos','Cestos e Expositores'],['bandejas','Bandejas'],['moveis','Móveis Plásticos']];
+const WHO=[
+ ['Indústria e logística','Pallets, caixas fechadas, caixa pallet, bins e estantes.','pallets','#008bb4','M3 20h18M5 20V9l7-5 7 5v11M9 20v-6h6v6'],
+ ['Hortifrúti, padaria e mercado','Caixas vazadas, expositores, cestos e bandejas.','cestos','#008e4c','M4 9h16l-2 11H6L4 9Zm4 0 4-5 4 5'],
+ ['Condomínios e empresas','Lixeiras, contêineres e coleta seletiva.','lixeiras','#d40025','M5 7h14M10 4h4M7 7l1 13h8l1-13'],
+ ['Bares, restaurantes e eventos','Mesas, cadeiras, bandejas e estrados.','moveis','#c79100','M5 10h14M7 10v10M17 10v10M8 4h8l1 6H7l1-6Z']];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const safe=h=>esc(h).replace(/&lt;(\/?)(p|ul|li|h3|strong|em)&gt;/g,'<$1$2>');
+const app=document.getElementById('app'),nav=document.getElementById('nav'),q=document.getElementById('q');
+let P=[],bySlug={},sub='';
+const slugOf=c=>(CATS.find(x=>x[1]===c)||[''])[0];
+const wa=t=>`https://wa.me/${WA}?text=${encodeURIComponent(t)}`;
+const IMG={};
+const img=p=>p.img?`<img data-i="${p.id}"${IMG[p.id]?` src="${IMG[p.id]}"`:''} alt="${esc(p.nome)}" decoding="async">`:'';
+const fill=()=>document.querySelectorAll('img[data-i]:not([src])').forEach(i=>{const s=IMG[i.dataset.i];if(s&&s.startsWith('data:image/'))i.src=s});
+new MutationObserver(fill).observe(app,{childList:true,subtree:true});
+const card=p=>`<a class="card" href="#produto-${p.id}"><div class="ph">${img(p)}</div><div class="bd">${p.cap?`<span class="tag">${esc(p.cap)}</span>`:''}<span class="nm">${esc(p.nome)}</span><span class="price"><b>Preço em breve</b>Atacado sob orçamento</span></div></a>`;
+const ico=d=>`<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>`;
+nav.innerHTML=`<a href="#inicio" data-s="inicio">Início</a>`+CATS.map(([s,n])=>`<a href="#categoria-${s}" data-s="${s}">${esc(n)}</a>`).join('')+`<a href="#sobre" data-s="sobre">Sobre nós</a>`;
+function pick(re){return P.find(p=>re.test(p.nome)&&p.img)}
+function home(){
+  const hero=[pick(/vazada 41/i),pick(/^pallet/i),pick(/conjunto coleta/i),pick(/gaveteiro bin/i)].filter(Boolean);
+  const feat=CATS.map(([s,n])=>P.find(p=>p.cat===n&&p.img)).filter(Boolean).slice(0,8);
+  return `<section class="hero"><div class="wrap"><div><h1>Caixas, pallets e lixeiras direto da MRV</h1><p>Mais de ${P.length} produtos plásticos para indústria, comércio e condomínios. Agora você compra online, com entrega para todo o Brasil.</p><div class="row"><a class="btn y" href="#categoria-caixas">Ver produtos</a><a class="btn w" href="${wa('Olá! Quero um orçamento de atacado.')}">Orçamento de atacado</a></div></div>
+  <div class="stack">${hero.map(p=>`<figure>${img(p)}</figure>`).join('')}</div></div></section>
+  <section class="perks"><div class="wrap">
+   <div class="perk">${ico('M3 7h11v9H3zM14 10h4l3 3v3h-7M7 19a2 2 0 1 0 0-.1M17 19a2 2 0 1 0 0-.1')}<div><b>Entrega para todo o Brasil</b><span>Transportadora e Correios</span></div></div>
+   <div class="perk">${ico('M3 6h18v12H3zM3 10h18')}<div><b>Até 6x sem juros</b><span>No cartão de crédito</span></div></div>
+   <div class="perk">${ico('M12 3l9 9-9 9-9-9z')}<div><b>5% off no Pix</b><span>Desconto na finalização</span></div></div>
+   <div class="perk">${ico('M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z')}<div><b>Compra segura</b><span>Troca fácil em caso de defeito</span></div></div>
+  </div></section>
+  <section class="band"><div class="wrap"><h2>O que você precisa?</h2><div class="who">${WHO.map(([t,d,s,c,i])=>`<a href="#categoria-${s}"><div class="dot" style="background:${c}">${ico(i)}</div><h3>${t}</h3><p>${d}</p></a>`).join('')}</div></div></section>
+  <section class="band" style="padding-top:0"><div class="wrap"><div class="hd2"><h2>Destaques</h2><a href="#categoria-caixas">Ver todos</a></div><div class="grid">${feat.map(card).join('')}</div></div></section>
+  <section class="band" style="padding-top:0"><div class="wrap"><h2>Categorias</h2><div class="tiles">${CATS.map(([s,n])=>{const l=P.filter(p=>p.cat===n),f=l.find(p=>p.img);return `<a class="tile" href="#categoria-${s}">${f?img(f):''}<div><b>${esc(n)}</b><span>${l.length} produtos</span></div></a>`}).join('')}</div></div></section>
+  ${about()}`;
+}
+function about(){return `<section class="band" id="sobre-b"><div class="wrap about"><div><h2>MRV Plásticos: soluções em plástico para quem trabalha</h2>
+  <p>A MRV nasceu em 2010, em Itaquaquecetuba, pelas mãos de profissionais que já conheciam a fundo o mercado de embalagens plásticas. Em 2013 ganhou identidade própria, e as iniciais dos três sócios viraram o nome que hoje atende empresas de todo o Brasil.</p>
+  <p>Fornecemos caixas plásticas, pallets, estrados, gaveteiros bin, cestos, lixeiras e contêineres para os setores automotivo, industrial, farmacêutico, hospitalar, têxtil, alimentício e hortifrúti.</p>
+  <p>Agora também online: compre uma unidade pela loja ou fale com nossos consultores para pedidos em quantidade.</p>
+  <div class="row" style="margin-top:20px"><a class="btn g" href="${wa('Olá! Quero falar com um consultor.')}">Falar com um consultor</a></div></div>
+  <div class="vals"><div><b>Missão</b>Oferecer soluções e comodidade em embalagens plásticas, acondicionamento e transporte.</div><div><b>Visão</b>Ser referência no mercado nacional de embalagens plásticas.</div><div><b>Valores</b>Ética, transparência, compromisso, honestidade e foco.</div></div></div></section>`}
+function list(title,items,crumb,subs){
+  const shown=sub?items.filter(p=>p.sub===sub):items;
+  return `<section class="band"><div class="wrap"><div class="crumbs"><a href="#inicio">Início</a> › ${esc(crumb)}</div><h2>${esc(title)}</h2>
+  <p style="color:var(--mute);margin:6px 0 0">${shown.length} produtos</p>
+  ${subs&&subs.length>1?`<div class="chips"><button data-sub="" class="${sub?'':'on'}">Todos</button>${subs.map(s=>`<button data-sub="${esc(s)}" class="${s===sub?'on':''}">${esc(s)}</button>`).join('')}</div>`:''}
+  ${shown.length?`<div class="grid">${shown.map(card).join('')}</div>`:`<p class="empty">Nenhum produto encontrado. Tente outra palavra ou <a href="${wa('Olá! Procuro um produto que não achei na loja.')}">fale com a gente no WhatsApp</a>.</p>`}</div></section>`}
+function cat(s){const n=(CATS.find(c=>c[0]===s)||[])[1];if(!n)return home();const l=P.filter(p=>p.cat===n).sort((a,b)=>a.nome.localeCompare(b.nome,'pt',{numeric:true}));
+  return list(n,l,n,[...new Set(l.map(p=>p.sub).filter(Boolean))])}
+function prod(id){const p=P.find(x=>x.id==id);if(!p)return home();const s=slugOf(p.cat);
+  const rel=P.filter(x=>x.cat===p.cat&&x.id!==p.id&&x.img).slice(0,4);
+  const ficha=[['Modelo',p.mod],['Capacidade',p.cap],['Medidas externas',p.ext],['Medidas internas',p.int],['Material',p.mat],['Cores',p.cor]].filter(x=>x[1]);
+  return `<section class="band"><div class="wrap"><div class="crumbs"><a href="#inicio">Início</a> › <a href="#categoria-${s}">${esc(p.cat)}</a> › ${esc(p.nome)}</div>
+  <div class="pd"><div class="ph">${img(p)}</div><div><h1 style="font-size:clamp(26px,3.4vw,38px)">${esc(p.nome)}</h1>
+  <div class="box"><b style="font-size:20px">Preço em definição</b><div class="tiers"><div><b>1 unidade</b>em breve</div><div><b>10+ unidades</b>em breve</div><div><b>50+ unidades</b>em breve</div></div>
+  <div class="row" style="margin-top:14px"><button class="btn y" disabled style="opacity:.55;cursor:not-allowed">Comprar (em breve)</button><a class="btn g" href="${wa('Olá! Quero um orçamento de: '+p.nome)}">Orçamento no WhatsApp</a></div></div>
+  ${ficha.length?`<div class="box"><h3>Ficha técnica</h3><dl>${ficha.map(([a,b])=>`<dt>${a}</dt><dd>${esc(b)}</dd>`).join('')}</dl></div>`:''}</div></div>
+  <div class="desc" style="margin-top:32px"><h2>Descrição</h2>${safe(p.desc)}</div>
+  ${rel.length?`<div class="hd2" style="margin-top:40px"><h2>Aproveite e veja também</h2></div><div class="grid">${rel.map(card).join('')}</div>`:''}</div></section>`}
+function auth(){return `<section class="band"><div class="wrap"><div class="crumbs"><a href="#inicio">Início</a> › Minha conta</div><h2>Entrar ou cadastrar</h2>
+  <div class="auth">
+  <form id="f-login" novalidate><h3>Já sou cliente</h3><p>Entre para acompanhar pedidos, salvar endereços e comprar mais rápido.</p>
+   <label>E-mail<input type="email" id="l-mail" autocomplete="off" placeholder="seuemail@empresa.com.br"></label>
+   <label>Senha<input type="password" id="l-pass" autocomplete="off"></label>
+   <button type="button" class="link" data-msg="Na loja de verdade, enviaremos um link para criar uma nova senha.">Esqueci minha senha</button>
+   <button class="btn y">Entrar</button><div class="note" role="status"></div></form>
+  <form id="f-cad" novalidate><h3>Criar conta</h3><p>Compre como pessoa física ou com o CNPJ da sua empresa.</p>
+   <div class="seg" role="radiogroup" aria-label="Tipo de cadastro"><label><input type="radio" name="tp" value="pf" checked> Pessoa física</label><label><input type="radio" name="tp" value="pj"> Empresa</label></div>
+   <label id="c-nome-l">Nome completo<input id="c-nome" autocomplete="off"></label>
+   <div class="two"><label id="c-doc-l">CPF<input id="c-doc" inputmode="numeric" autocomplete="off" placeholder="000.000.000-00"></label><label>Telefone / WhatsApp<input inputmode="tel" autocomplete="off" placeholder="(11) 90000-0000"></label></div>
+   <label>E-mail<input type="email" autocomplete="off"></label>
+   <label>Crie uma senha<input type="password" autocomplete="off"></label>
+   <button class="btn g">Criar minha conta</button><div class="note" role="status"></div></form>
+  </div></div></section>`}
+function search(t){const k=t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');const n=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+  const ws=k.split(/\s+/).filter(Boolean);const l=P.filter(p=>{const s=n(p.nome)+' '+n(p.sub)+' '+n(p.cat)+' '+n(p.cap);return ws.every(w=>s.includes(w))});return list(`Resultados para "${t}"`,l,'Busca')}
+function route(){const h=location.hash.slice(1)||'inicio';let html,key=h;
+  if(h.startsWith('categoria-'))html=cat(key=h.slice(10));else if(h.startsWith('produto-')){html=prod(h.slice(8));key=slugOf((P.find(x=>x.id==h.slice(8))||{}).cat)}
+  else if(h==='entrar'){html=auth();key=''}
+  else if(h==='sobre')html=`<div class="wrap" style="padding-top:28px"><div class="crumbs"><a href="#inicio">Início</a> › Sobre nós</div></div>`+about();else{html=home();key='inicio'}
+  app.innerHTML=html;nav.querySelectorAll('a').forEach(a=>a.classList.toggle('on',a.dataset.s===key));}
+function go(){sub='';q.value='';route();scrollTo(0,0)}
+addEventListener('hashchange',go);
+app.addEventListener('click',e=>{const b=e.target.closest('[data-sub]');if(!b)return;sub=b.dataset.sub;if(q.value.trim())app.innerHTML=search(q.value.trim());else route()});
+const say=(f,m)=>{const n=f.querySelector('.note');n.textContent=m;n.classList.add('on')};
+app.addEventListener('submit',e=>{const f=e.target;if(f.id!=='f-login'&&f.id!=='f-cad')return;e.preventDefault();
+  say(f,f.id==='f-login'?'Esta é uma prévia: o login ainda não está ativo. Na loja final, aqui o cliente entra na conta dele.':'Esta é uma prévia: o cadastro ainda não está ativo. Na loja final, a conta é criada aqui e o cliente já pode comprar.')});
+app.addEventListener('click',e=>{const b=e.target.closest('[data-msg]');if(b)say(b.closest('form'),b.dataset.msg)});
+app.addEventListener('change',e=>{if(e.target.name!=='tp')return;const pj=e.target.value==='pj';
+  document.getElementById('c-nome-l').firstChild.textContent=pj?'Razão social':'Nome completo';
+  document.getElementById('c-doc-l').firstChild.textContent=pj?'CNPJ':'CPF';
+  document.getElementById('c-doc').placeholder=pj?'00.000.000/0000-00':'000.000.000-00'});
+document.getElementById('sf').addEventListener('submit',e=>{e.preventDefault();const t=q.value.trim();if(t){sub='';app.innerHTML=search(t);scrollTo(0,0)}});
+q.addEventListener('input',()=>{const t=q.value.trim();sub='';if(t.length>=2)app.innerHTML=search(t);else if(!t)route()});
+fetch('produtos.json').then(r=>r.json()).then(d=>{P=d;route()}).catch(()=>{app.innerHTML='<p class="empty">Não foi possível carregar os produtos.</p>'});
+[1,2,3,4].forEach(k=>fetch(`fotos-${k}.json`).then(r=>r.json()).then(d=>{Object.assign(IMG,d);fill()}).catch(()=>{}));
+}
+</script>
+</body>
+</html>
