@@ -2,8 +2,8 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MRV Plásticos - prévia da loja</title>
 <meta name="claude:search" content="Prévia navegável de uma loja virtual de produtos plásticos industriais, com caixas, pallets, gaveteiros bin, lixeiras e contêineres. O visitante navega por categorias, busca produtos e abre a ficha técnica de cada item; os preços aparecem como em definição. Visual azul de marca com fotos de produto em fundo branco, no estilo de um e-commerce brasileiro.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -49,8 +49,8 @@ header{background:#fff;color:#0f2530;border-bottom:1px solid #dbe4e9;position:st
 .cart{position:relative;display:grid;place-items:center;width:44px;height:44px;border-radius:10px;background:#eef4f7}
 .cart b{position:absolute;top:-4px;right:-4px;background:var(--red);color:#fff;border-radius:99px;font-size:12px;min-width:20px;height:20px;display:grid;place-items:center}
 nav.cats{background:var(--blue)}
-nav.cats .wrap{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
-nav.cats a{flex:none;color:#fff;text-decoration:none;padding:12px 14px;font-size:15px;font-weight:600;white-space:nowrap;border-bottom:3px solid transparent}
+nav.cats .wrap{display:flex;flex-wrap:wrap;justify-content:center;gap:0 2px}
+nav.cats a{flex:none;color:#fff;text-decoration:none;padding:10px 12px;font-size:15px;font-weight:600;white-space:nowrap;border-bottom:3px solid transparent}
 nav.cats a:hover,nav.cats a.on{border-bottom-color:var(--yel)}
 .hero{background:var(--blue);color:#fff;overflow:hidden}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:32px;align-items:center;padding-block:clamp(32px,5vw,64px)}
@@ -113,7 +113,7 @@ footer h3{color:#fff;margin-bottom:10px}footer p{margin:4px 0}footer a{color:#cf
 .legal{border-top:1px solid #1d4250;font-size:13px;text-align:center;padding:14px;color:#8fb0bd}
 .wa{position:fixed;right:18px;bottom:18px;width:56px;height:56px;border-radius:50%;background:#1faa53;display:grid;place-items:center;box-shadow:0 8px 20px -6px #0007;z-index:6}
 @media(max-width:900px){.auth{grid-template-columns:minmax(0,1fr)}.hero .wrap,.about,.pd{grid-template-columns:minmax(0,1fr)}.perks .wrap,.who{grid-template-columns:repeat(2,minmax(0,1fr))}footer .wrap{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){header{position:static}.hd{gap:10px}.hact{margin-left:auto}.search{order:3;flex-basis:100%}.hact span{display:none}.logo img{height:38px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.card .nm{font-size:14px}.perks .wrap,.who{grid-template-columns:minmax(0,1fr)}.tiers{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){header{position:static}nav.cats a{font-size:13px;padding:7px 8px}.hd{gap:10px}.hact{margin-left:auto}.search{order:3;flex-basis:100%}.hact span{display:none}.logo img{height:38px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.card .nm{font-size:14px}.perks .wrap,.who{grid-template-columns:minmax(0,1fr)}.tiers{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -140,8 +140,9 @@ footer h3{color:#fff;margin-bottom:10px}footer p{margin:4px 0}footer a{color:#cf
 {
 const WA='5511947930119';
 const CATS=[
- ['caixas','Caixas Plásticas'],['bins','Gaveteiros Bin e Estantes'],['pallets','Estrados e Pallets'],['lixeiras','Lixeiras'],
- ['inox','Lixeiras Inox'],['conteineres','Carros e Contêineres'],['cestos','Cestos e Expositores'],['bandejas','Bandejas'],['moveis','Móveis Plásticos']];
+ ['caixas','Caixas Plásticas'],['gaveteiros','Gaveteiros Bin'],['estantes','Estantes'],['pallets','Pallets'],['estrados','Estrados'],
+ ['lixeiras','Lixeiras'],['inox','Lixeiras Inox'],['conteineres','Contêineres'],['carros','Carros'],['cestos','Cestos'],
+ ['expositores','Expositores'],['bandejas','Bandejas'],['moveis','Móveis Plásticos']];
 const WHO=[
  ['Indústria e logística','Pallets, caixas fechadas, caixa pallet, bins e estantes.','pallets','#008bb4','M3 20h18M5 20V9l7-5 7 5v11M9 20v-6h6v6'],
  ['Hortifrúti, padaria e mercado','Caixas vazadas, expositores, cestos e bandejas.','cestos','#008e4c','M4 9h16l-2 11H6L4 9Zm4 0 4-5 4 5'],
